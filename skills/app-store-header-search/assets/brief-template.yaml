@@ -1,0 +1,78 @@
+# 复制到产品工作区后填写；用于记录当前产品的 Header 与 Search Results 制作规格与状态。
+product:
+  name: ""
+  app_id: ""
+  version: ""
+  positioning: ""
+  verified_features: []
+  existing_screenshot_style_ref: ""
+  excluded_assets: [] # 明确禁止使用的素材或历史淘汰资源。
+
+asc_inspection:
+  inspected_read_only: false
+  placement_mode: "dedicated" # dedicated (Header + Search Results) | universal
+  locales: ["en-US", "zh-Hans", "zh-Hant"]
+  existing_assets_found: false
+  notes: ""
+
+creative:
+  palette:
+    background_gradient: ""
+    primary_text: ""
+    accent_text: ""
+    secondary_text: ""
+  typography:
+    en_US: "Helvetica Neue,Arial,sans-serif"
+    zh_Hans: "PingFang SC,Helvetica Neue,sans-serif"
+    zh_Hant: "PingFang TC,Helvetica Neue,sans-serif"
+  hero_assets: [] # 来自已核实应用截图、官方设备框或真实应用资源的路径。
+  header_composition: ""
+  search_composition: ""
+  localized_copy:
+    en-US:
+      eyebrow: ""
+      headline_line1: ""
+      headline_line2: ""
+      subtitle: ""
+      badges: []
+    zh-Hans:
+      eyebrow: ""
+      headline_line1: ""
+      headline_line2: ""
+      subtitle: ""
+      badges: []
+    zh-Hant:
+      eyebrow: ""
+      headline_line1: ""
+      headline_line2: ""
+      subtitle: ""
+      badges: []
+
+exports:
+  output_directory: ""
+  editable_source: "svg"
+  color_space: "sRGB IEC61966-2.1"
+  format: "PNG without alpha"
+  slots:
+    header:
+      enabled: true
+      aspect_ratio: "21:9"
+      size: "3840x1646"
+      art_safe_area: {x: 1097, y: 493, width: 1646, height: 661}
+    search_results:
+      enabled: true
+      aspect_ratio: "3:2"
+      size: "3840x2560"
+      art_safe_area: {x: 836, y: 765, width: 2168, height: 1030}
+    universal:
+      enabled: false
+      aspect_ratio: "16:9"
+      size: "5244x2950"
+      art_safe_area: {x: 1921, y: 660, width: 1402, height: 962}
+
+upload:
+  requested: false
+  scope: "header-and-search-results-only"
+  submit_for_review: false
+  device_preview_checks: [] # 例如 ["iPhone", "Foldable / Duo", "iPad", "Dark Mode", "Landscape"]
+  status: "local-exported-not-uploaded"

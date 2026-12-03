@@ -1,0 +1,4 @@
+interface:
+  display_name: "App Store 页头与搜索图"
+  short_description: "制作 App Store Connect 产品页 Header（21:9）与 Search Results（3:2）创意素材，含安全区校验、多语言与可选上传核验"
+  default_prompt: "使用 $app-store-header-search 为我的产品制作 App Store Connect Header and Search Results 创意素材：先只读核查目标版本栏位与语言配置，沿用现有上架截图视觉风格，生成多语言版本并用安全区预览和校验脚本验证。"
