@@ -11,7 +11,7 @@ description: Design, generate, localize, safe-zone-preview, validate, and option
 
 1. **先只读核查 App Store Connect**：先读取目标产品当前可编辑版本的 `Product Page Information` → `Header and Search Results`（两个子栏位、已支持尺寸提示、已配置语言与现有资产状态）以及官方规范链接，不要未核对实时页面就凭记忆写尺寸，也不要未经用户要求直接上传、保存或提交审核。
 2. **优先独立栏位（Dedicated）而非通用图（Universal）**：除非用户明确要求只维护单张通用图，否则优先为 **Header（`3840 × 1646`，21:9，PNG）** 与 **Search Results（`3840 × 2560`，3:2，PNG/JPEG）** 分别构图。两者纵横比与构图中心差异较大，独立出图能在宽幅页头和搜索卡片缩略图下都保持清晰主次。
-3. **安全区优先构图（Art Safe Area First）**：把 100% 的主标题、副文案、徽章与核心设备/人物严格放进对应栏位的安全区内；外围 Auxiliary Art Area 只放延展背景、光线、装饰丝带或大边距配角。
+3. **安全区优先构图（Art Safe Area First）**：把 100% 的主标题、副文案、徽章与核心设备/人物严格放进对应栏位的安全区内；外围 Auxiliary Art Area 负责延续背景光影、装饰丝带与饱满度。注意 `3:2` Search Results 安全区仅占总画布面积约 23%，外围若完全留白会显得空旷，宜在安全区外围保留充足净空的前提下布置柔和配角画面或主题陈列；`21:9` Header 两侧配角也应与主视觉主题保持一致，并注意折叠屏设备右上角硬件/摄像头遮挡出血区。
    - **Header (`3840 × 1646`)**：安全区 `1646 × 661` @ `(x: 1097, y: 493)`。
    - **Search Results (`3840 × 2560`)**：安全区最大 `2168 × 1030` @ `(x: 836, y: 765)`。
    - **Universal (`5244 × 2950`)**：安全区 `1402 × 962` @ `(x: 1921, y: 660)`（仅 PNG）。
@@ -36,4 +36,4 @@ python3 scripts/preview_safe_zones.py \
 
 ## 可选上传与预览核验
 
-仅在用户明确要求时上传，且只操作已授权版本与语言下的 `Header and Search Results` 栏位。上传后使用 App Store Connect 的 `Device Preview` 检查不同设备（iPhone、折叠屏/双屏、iPad）、语言、`Dark Mode` 与横竖屏切换，保存后刷新并切换语言读回实际预览，并明确区分本地已导出、已上传处理中、已保存验证与待处理状态。
+仅在用户明确要求时上传，且只操作已授权版本与语言下的 `Header and Search Results` 栏位。替换已有 `1 of 1` 资产时，需先点击 `Remove` 重置为 `0 of 1` 使 `Upload` 重新可用再上传；Creative assets 上传完成后通常会自动持久化（`Save` 若未改其他字段可保持禁用）。完成后务必刷新页面并逐语言读回，确认槽位渲染出真实 `https://` 缩略图（无模糊 `data:` 预览或转圈加载、且本地化语言下无英文回退提示）。同时用 `Device Preview` 核查各设备、语言、`Dark Mode` 与方向切换（若个别折叠屏 Search Results 预览弹窗暂时显示灰框，以槽位真实渲染图与 `iPhone` 预览为准），并明确区分本地已导出、已上传处理中、已保存验证与待处理状态。
