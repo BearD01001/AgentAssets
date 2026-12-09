@@ -154,24 +154,25 @@ Fixes
 
 ### 第四步：核查生产配置并完成发布
 
-在执行 `git flow release finish` 之前，**必须核查生产构建配置**，确保应用主 target 的 **`Release` 配置**不包含本地调试/Beta 后缀（例如 `.beta`、`Beta`、`Dev`、`*`）：
+在执行 `git flow release finish` 之前，**必须核查实际展开的生产构建配置**（同时兼容 `project.pbxproj` 与 `.xcconfig` 条件配置），确保应用主 target 的 **`Release` 配置**不包含本地调试/Beta 后缀（例如 `.beta`、`Beta`、`Dev`、`*`）：
 
 ```bash
-grep -n -E "PRODUCT_BUNDLE_IDENTIFIER|CFBundleDisplayName|name = (Debug|Release);" *.xcodeproj/project.pbxproj
+xcodebuild -project <Project>.xcodeproj -scheme <Scheme> -configuration Release -showBuildSettings \
+  | grep -E '^\s*(INFOPLIST_KEY_CFBundleDisplayName|PRODUCT_BUNDLE_IDENTIFIER) = '
 ```
 
 确认规则：
 
-- **`Release` 配置**：`PRODUCT_BUNDLE_IDENTIFIER` 与 `INFOPLIST_KEY_CFBundleDisplayName` 均为正式生产标识，**不含** `.beta` / `Beta` 等后缀
-- **`Debug` 配置**：如项目为避免与正式版 TCC 权限冲突在 `Debug` 中配置了 `.beta` / `Beta` 后缀，保持原样供本地调试，无需改动
-- 若发现 `Release` 配置误带了测试/Beta 后缀，必须先修正并提交到 `release/v<新版本号>` 分支后再继续
+- **`Release` 配置**：展开后的 `PRODUCT_BUNDLE_IDENTIFIER` 与 `INFOPLIST_KEY_CFBundleDisplayName` 均为正式生产标识，**不含** `.beta` / `Beta` / `*` 等测试后缀
+- **`Debug` 配置**：如项目为避免与正式版 TCC 权限冲突在 `Debug` 中配置了 `.beta` / `Beta` / `*` 后缀，保持原样供本地调试，无需为了发布手动删除
+- 若发现 `Release` 配置误带了测试/Beta 后缀，必须先修正对应的 `project.pbxproj` 或 `.xcconfig` 并提交到 `release/v<新版本号>` 分支后再继续
 
 > **⏸ 人工确认点 2：执行 finish 前最终确认**
 >
 > 在执行 `git flow release finish` 之前，AI 应向用户确认：
 >
 > - 即将发布的版本号是否正确
-> - `Release` 配置的应用标识已确认无 `beta` / `Beta` 后缀
+> - `Release` 配置的实际展开标识已确认无 `beta` / `Beta` / `*` 后缀
 > - 版本说明是否已通过审阅（确认点 1 已完成）
 >
 > 收到用户明确的「确认」或「OK」后，才可执行以下命令。
@@ -180,7 +181,7 @@ grep -n -E "PRODUCT_BUNDLE_IDENTIFIER|CFBundleDisplayName|name = (Debug|Release)
 git flow release finish v<新版本号> -m "v<新版本号>"
 ```
 
-完成后确认已生成 `v<新版本号>` 标签、`main` 与 `develop` 均已合并更新，并切回 `develop` 分支。
+完成后确认已生成 `v<新版本号>` 标签、`main` 与 `develop` 均已合并更新，并切回 `develop` 分支（如项目在 `Debug` 中区分了本地测试标识，可再用 `-configuration Debug -showBuildSettings` 确认本地调试标识仍正常生效）。
 
 ---
 
