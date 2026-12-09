@@ -28,3 +28,4 @@ Keep assets self-contained and generic. Put product-specific procedures, identif
 | [App Store header & search results](skills/app-store-header-search/SKILL.md) | App Store Connect Header（21:9）与 Search Results（3:2）创意素材策划、安全区构图、多语言、校验与可选上传核验。 |
 | [页头与搜索结果图制作说明文档](skills/app-store-header-search/references/production-guide.zh-CN.md) | 可独立阅读或交给其他 AI 使用的 Header / Search Results / Universal 制作指南、安全区验算、导出去透明与校验清单。 |
 | [App Store release](skills/app-store-release/SKILL.md) | 正式版发布、元数据、提审边界与分支收尾。 |
+| [macOS direct release](skills/macos-direct-release/SKILL.md) | macOS 直发应用（DMG / Sparkle / GitHub Releases）git-flow 发布、生产标识（去 Beta 后缀）核查、中英文 ReleaseNotes 与官网日志同步。 |
