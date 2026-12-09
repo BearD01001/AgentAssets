@@ -154,18 +154,20 @@ Fixes
 
 ### 第四步：核查生产配置并完成发布
 
-在执行 `git flow release finish` 之前，**必须核查实际展开的生产构建配置**（同时兼容 `project.pbxproj` 与 `.xcconfig` 条件配置），确保应用主 target 的 **`Release` 配置**不包含本地调试/Beta 后缀（例如 `.beta`、`Beta`、`Dev`、`*`）：
+macOS 直发项目统一通过根目录 `Config.xcconfig` 管理正式版与本地调试版身份（默认值为正式版，通过 `[config=Debug]` 条件配置本地 `Beta` 名称与 `.beta` Bundle ID，避免与已安装正式版发生 TCC 权限冲突）。
+
+在执行 `git flow release finish` 之前，**必须核查 `Config.xcconfig` 及实际展开的 `Release` 构建配置**，确保应用主 target 的 **`Release` 配置**不包含本地调试/Beta 后缀（例如 `.beta`、`Beta`、`Dev`、`*`）：
 
 ```bash
 xcodebuild -project <Project>.xcodeproj -scheme <Scheme> -configuration Release -showBuildSettings \
-  | grep -E '^\s*(INFOPLIST_KEY_CFBundleDisplayName|PRODUCT_BUNDLE_IDENTIFIER) = '
+  | grep -E '^\s*(INFOPLIST_KEY_CFBundleDisplayName|PRODUCT_BUNDLE_IDENTIFIER|PRODUCT_NAME) = '
 ```
 
 确认规则：
 
-- **`Release` 配置**：展开后的 `PRODUCT_BUNDLE_IDENTIFIER` 与 `INFOPLIST_KEY_CFBundleDisplayName` 均为正式生产标识，**不含** `.beta` / `Beta` / `*` 等测试后缀
-- **`Debug` 配置**：如项目为避免与正式版 TCC 权限冲突在 `Debug` 中配置了 `.beta` / `Beta` / `*` 后缀，保持原样供本地调试，无需为了发布手动删除
-- 若发现 `Release` 配置误带了测试/Beta 后缀，必须先修正对应的 `project.pbxproj` 或 `.xcconfig` 并提交到 `release/v<新版本号>` 分支后再继续
+- **`Release` 配置**：展开后的 `PRODUCT_BUNDLE_IDENTIFIER`、`INFOPLIST_KEY_CFBundleDisplayName` 与 `PRODUCT_NAME` 均为正式生产标识，**不含** `.beta` / `Beta` / `*` 等测试后缀
+- **`Debug` 配置**：`Config.xcconfig` 中的 `[config=Debug]` 条目保留 `Beta` / `.beta` 后缀供本地调试，无需为了发布手动删除
+- 若发现 `Release` 配置误带了测试/Beta 后缀，必须先修正 `Config.xcconfig`（或 target 对 `Config.xcconfig` 的引用）并提交到 `release/v<新版本号>` 分支后再继续
 
 > **⏸ 人工确认点 2：执行 finish 前最终确认**
 >
